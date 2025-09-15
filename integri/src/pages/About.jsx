@@ -2,7 +2,9 @@ import React from "react";
 
 import { useState } from "react";
 import BodyWrapper from "../components/BodyWrapper";
-
+import {
+ CommonTable
+} from "@your-org/design-system";
 function About() {
   const [rowsCount, setRowsCount] = useState(10);
   const [page, setPage] = useState(0);

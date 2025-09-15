@@ -11,7 +11,7 @@ export default defineConfig({
       exposes: {
         "./HomePage": "./src/pages/HomeSection.jsx",
         "./AboutPage": "./src/pages/About.jsx",
-      },
+              },
       shared: {
         react: {
           singleton: true,
