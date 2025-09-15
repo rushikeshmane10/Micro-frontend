@@ -4,9 +4,10 @@ export default function ButtonT({
   icon,
   iconPosition = "after",
 }) {
+  
   return (
     <button
-      className={`flex items-center justify-center gap-2   bg-[#173b4e]
+      className={`flex items-center justify-center gap-2   
                   text-white
                   rounded-md px-3 py-2 
                   w-[128px] h-[37px] relative overflow-hidden 
@@ -18,8 +19,9 @@ export default function ButtonT({
         className={`flex items-center gap-2 ${
           iconPosition === "right" ? "flex-row-reverse" : "flex-row"
         }`}
+
       >
-        <span>{icon}</span>
+        <span>{  icon}</span>
         <span>{label}</span>
       </div>
     </button>

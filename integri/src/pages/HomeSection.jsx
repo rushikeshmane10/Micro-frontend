@@ -1,6 +1,6 @@
 import { useState } from "react";
 import BodyWrapper from "../components/BodyWrapper";
-import { DropDownComponent } from "@your-org/design-system";
+import { DropDownComponent ,FileInputBox} from "@your-org/design-system";
 
 function HomeSection() {
   const users = [
@@ -47,6 +47,8 @@ function HomeSection() {
           selectedUser={selectedUser}
           setSelectedUser={setSelectedUser}
         />
+
+        <FileInputBox/>
         <p>111122vvvvv222dddddd2dddd</p>
         <p>demo</p>
         <p>demo</p>
