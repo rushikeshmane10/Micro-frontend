@@ -1,16 +1,15 @@
 import BodyWrapper from "../components/BodyWrapper";
-import { Button1,ButtonT } from "@your-org/design-system";
+import { Button1,ButtonT,CardT } from "@your-org/design-system";
 
 
 
 function HomeSection() {
   return (
-    <BodyWrapper>
-      <div className="bg-gradient-to-br  ">
-        <ButtonT>
-
-          
-        </ButtonT>
+      <BodyWrapper>
+          <div>
+        <ButtonT
+          label
+        ></ButtonT>
         <p>111122vvvvv222dddddd2dddd</p>
         <p>demo</p>
         <p>demo</p>
@@ -65,199 +64,7 @@ function HomeSection() {
         demo123
         demo123
         demo123
-        demo123
-        demo123
-        demo123demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-        demo123
-
+     
       </div>
     </BodyWrapper>
   );

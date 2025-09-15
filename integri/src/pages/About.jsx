@@ -1,5 +1,5 @@
 import React from "react";
-import { CommonTable } from "@your-org/design-system";
+
 import { useState } from "react";
 import BodyWrapper from "../components/BodyWrapper";
 
