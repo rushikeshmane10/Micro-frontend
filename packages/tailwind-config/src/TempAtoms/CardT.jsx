@@ -1,12 +1,12 @@
 import React from "react";
-import BadgeT from "./BadgetT"; // BadgeT component
+import BadgeT from "./BadgetT"; // Badge component
 
-// Main wrapper
-function CardT({ className = "", children, onClick, isSelected = false }) {
+// Main Card wrapper
+function CardT({ className = "", children, onClick }) {
   return (
     <div
-      onClick={onClick} // attach click handler if provided
-      className={`py-4  rounded-xl border shadow-md hover:shadow-lg transition-shadow duration-50 flex flex-col space-y-6 ${className}`}
+      onClick={onClick}
+      className={`w-96 h-44 relative ${className}`} // width and height only
     >
       {children}
     </div>
@@ -16,7 +16,7 @@ function CardT({ className = "", children, onClick, isSelected = false }) {
 // Title
 function CardTitle({ children }) {
   return (
-    <div className="w-full h-12 flex items-center px-4 text-base font-bold uppercase tracking-wide text-gray-900">
+    <div className="w-full h-12 flex items-center px-4 text-xs font-semibold font-[Montserrat] uppercase text-gray-900">
       {children}
     </div>
   );
@@ -29,14 +29,22 @@ function CardContent({ children }) {
 
 // Description
 function CardDescription({ children }) {
-  return <p className="text-sm text-gray-600 leading-relaxed">{children}</p>;
+  return (
+    <p className="text-xs font-normal font-[Montserrat] text-gray-700 leading-tight">
+      {children}
+    </p>
+  );
 }
 
 // Footer / Badge
 function CardFooter({ repos, badgeColor }) {
   return (
     <div className="mt-2">
-      <BadgeT label="Repositories added" value={repos} color={badgeColor} />
+      <BadgeT
+        label="Repositories added"
+        value={repos}
+        color={badgeColor || "indigo"}
+      />
     </div>
   );
 }
@@ -45,17 +53,16 @@ function CardFooter({ repos, badgeColor }) {
 function CardLeftIcon({ icon: Icon }) {
   return (
     <div className="p-4 h-full w-16">
-      <Icon className="w-10 h-8 text-gray-600 top-2" />
+      <Icon className="w-10 h-8 text-gray-600" />
     </div>
   );
 }
 
 // Right Icon
 function CardRightIcon({ icon: Icon, isVisible = false }) {
-  if (!isVisible) return null; // hide initially
+  if (!isVisible) return null;
   return <Icon className="w-7 h-7 text-green-700" />;
 }
-
 
 export default CardT;
 export {
