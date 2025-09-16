@@ -57,9 +57,10 @@ const Temp = () => {
                 cursor-pointer
                 rounded-xl
                 transition-all duration-200
-                ${isSelected
-                  ? "border-black border-2 shadow-md bg-white text-black"
-                  : "bg-[#f9f9f9] border-gray-300 hover:shadow-sm text-gray-400"
+                ${
+                  isSelected
+                    ? "border-black border-2 shadow-md bg-white text-black"
+                    : "bg-[#f9f9f9] border-gray-300 hover:shadow-sm text-gray-400"
                 }
               `}
             >
@@ -89,7 +90,6 @@ const Temp = () => {
                         label={isSelected ? "Selected" : "Select"}
                         button_type="outline"
                         customCss="w-[50%]"
-                        
                         onClick={(e) => {
                           e.stopPropagation(); // prevent card click from firing
                           setSelectedCard(index);
@@ -111,7 +111,10 @@ const Temp = () => {
                 {/* Right icon visible only if selected */}
                 {card.rightIcon && isSelected && (
                   <div className="absolute top-2 right-2">
-                    <CardRightIcon icon={card.rightIcon} isVisible={isSelected} />
+                    <CardRightIcon
+                      icon={card.rightIcon}
+                      isVisible={isSelected}
+                    />
                   </div>
                 )}
               </div>
@@ -120,13 +123,12 @@ const Temp = () => {
         })}
 
         <div>
-           <ButtonT
-                        label={"Select"}
-                        button_type="filled"
-                        customCss="w-[50%]"
-                        icon={<CircleCheck />}
-                       
-                      />
+          <ButtonT
+            label={"Select"}
+            button_type="filled"
+            customCss="w-[50%]"
+            icon={<CircleCheck />}
+          />
         </div>
       </div>
     </BodyWrapper>
