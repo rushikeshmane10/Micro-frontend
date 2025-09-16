@@ -31,7 +31,7 @@ export default function FileInputBox() {
             SVG, PNG, JPG or GIF (MAX. 800x400px)
           </p>
           <label htmlFor="dropzone-file">
-            <ButtonT label="Browse File"   />
+            <ButtonT label="Browse File" customClass="bg-[#173b4e]" />
           </label>
         </div>
         <FileInput
