@@ -5,9 +5,10 @@ export default function ButtonT({
   iconPosition = "after",
   button_type = "filled",
 }) {
-  
+  // 🎨 Base styles
   const baseStyles =
     "flex items-center justify-center gap-2 rounded-md px-3 py-2 w-[128px] h-[37px] relative overflow-hidden text-sm font-medium font-[Montserrat] leading-[150%] transition-all duration-200";
+ // 🟦 Variants for button types
   const variants = {
     filled: "bg-[#173b4e] text-white hover:bg-[#1f4c63] active:scale-95 border-none",
     outline:
