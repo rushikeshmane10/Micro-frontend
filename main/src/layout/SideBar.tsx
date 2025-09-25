@@ -30,7 +30,7 @@ export const Sidebar = () => {
   const [openDropdowns, setOpenDropdowns] = useState({
     INTEGRI: true,
     "CODE INTEGRI": true,
-    "MODEL INTEGRI": false, // Only one child open initially
+    "MODEL INTEGRI": false, 
   });
 
   const toggleDropdown = (label) => {
