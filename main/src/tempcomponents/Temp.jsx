@@ -108,6 +108,7 @@ const Temp = () => {
                   </CardContent>
                 </div>
 
+
                 {/* Right icon visible only if selected */}
                 {card.rightIcon && isSelected && (
                   <div className="absolute top-2 right-2">
