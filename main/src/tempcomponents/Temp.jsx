@@ -86,7 +86,7 @@ const Temp = () => {
                     <div className="mt-4 flex flex-row gap-1">
                       <ButtonT
                         label={isSelected ? "Selected" : "Select"}
-                        button_type="outline"
+                        buttonType="secondary"
                         customCss="w-[50%]"
                         onClick={(e) => {
                           e.stopPropagation();
@@ -95,7 +95,6 @@ const Temp = () => {
                       />
                       <ButtonT
                         label={isSelected ? "Selected" : "Select"}
-                        button_type="filled"
                         customCss="w-[50%]"
                         onClick={(e) => {
                           e.stopPropagation();
@@ -155,7 +154,13 @@ const Temp = () => {
         })}
 
         {/* Example ButtonT */}
-        <ButtonT disabled={false} button_type="filled" customCss="" />
+        <ButtonT disabled={false}  buttonType="primary" customCss="w-[60%]" label="Filled" icon={<TriangleAlert size={16} />}/>
+        <ButtonT  buttonType="secondary" customCss="w-[60%]" label="Outline" icon={<TriangleAlert size={16} />} />
+        <ButtonT  buttonType="tertiary" customCss="w-[60%]" label="Disabled" icon={<TriangleAlert size={16} />}/>
+        <ButtonT disabled={true}  buttonType="primary" customCss="w-[60%]" label="Filled" icon={<TriangleAlert size={16} />}/>
+        <ButtonT  disabled={true} buttonType="secondary" customCss="w-[60%]" label="Outline" icon={<TriangleAlert size={16} />}/>
+        <ButtonT  disabled={true} buttonType="tertiary" customCss="w-[60%]" label="Disabled"icon={<TriangleAlert size={16} />}/>
+
       </div>
     </BodyWrapper>
   );
