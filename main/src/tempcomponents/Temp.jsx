@@ -39,6 +39,7 @@ const Temp = () => {
       badges: [
         { label: "Github", icon: FolderGit2, color: "gray" },
         { label: "GitLab", icon: FolderGit2, color: "gray" },
+        { label: "GitLab", icon: FolderGit2, color: "gray" },
       ],
     },
   ];
