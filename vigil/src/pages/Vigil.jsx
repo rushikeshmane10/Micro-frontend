@@ -38,9 +38,6 @@ function Vigil() {
   return (
     <BodyWrapper>
       <div>
-      
-
-       
         <p>111122vvvvv222dddddd2dddd</p>
         <p>vigil</p>
         <p>vigil</p>

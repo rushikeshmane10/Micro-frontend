@@ -1,210 +1,202 @@
 import React, { useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
-  Home,
-  Target,
-  Shield,
-  Eye,
-  BarChart,
-  ChevronRight,
   ChevronDown,
+  ChevronRight,
+  BarChart3,
+  Target,
+  Users,
+  ScanLine,
+  Eye,
+  FileText,
+  Shield,
+  ScrollText,
+  Zap,
+  Building,
+  DollarSign,
+  BookOpen,
 } from "lucide-react";
-interface SubItem {
-  path: string;
-  label: string;
-  icon?: JSX.Element;
-}
+import {
+  TbLayoutSidebarLeftExpand,
+  TbLayoutSidebarRightCollapse,
+} from "react-icons/tb";
+import integriIcon from "../../public/Asset/NavbarIcons/IntegriIcon.svg";
+import vigilIcon from "../../public/Asset/NavbarIcons/Vigil.svg";
+import clarityIcon from "../../public/Asset/NavbarIcons/Clarity.svg";
+import watchDogIcon from "../../public/Asset/NavbarIcons/Watchdog.svg";
+import companyIcon from "../../public/Asset/NavbarIcons/Company.svg";
+import financeIcon from "../../public/Asset/NavbarIcons/Finance.png";
+export const Sidebar = () => {
+  const [collapsed, setCollapsed] = useState(true);
+  const [openDropdowns, setOpenDropdowns] = useState({
+    INTEGRI: true,
+    "CODE INTEGRI": true,
+    "MODEL INTEGRI": true,
+  });
 
-interface Section {
-  label: string;
-  children?: SubItem[];
-}
-
-interface MenuItem {
-  label: string;
-  path?: string;
-  icon: JSX.Element;
-  subItems?: Section[];
-}
-
-export const Sidebar: React.FC = () => {
-  const location = useLocation();
-  const [activeSection, setActiveSection] = useState<string | null>("Integri");
-  const [openDropdowns, setOpenDropdowns] = useState<Record<string, boolean>>(
-    {}
-  );
-
-  const toggleDropdown = (label: string) => {
+  const toggleDropdown = (label) => {
     setOpenDropdowns((prev) => ({
       ...prev,
       [label]: !prev[label],
     }));
   };
 
-  const handleSectionClick = (label: string) => {
-    setActiveSection(label);
-  };
-
-  const menuItems: MenuItem[] = [
+  const menuItems = [
     {
-      label: "Integri",
-      icon: <Shield size={20} />,
+      label: "INTEGRI",
+      icon: <img src={integriIcon} className="w-[17.884px] h-[17.884px]" />,
+      hasChevron: true,
       subItems: [
         {
-          label: "Code Integri",
+          label: "CODE INTEGRI",
+          hasChevron: true,
           children: [
-            {
-              path: "/integri/home",
-              label: "Targets",
-              icon: <Target size={18} />,
-            },
-            {
-              path: "/integri/about",
-              label: "Dashboard",
-              icon: <Home size={18} />,
-            },
+            { label: "Dashboard", icon: <BarChart3 size={16} /> },
+            { label: "Targets", icon: <Target size={16} /> },
+            { label: "Scans", icon: <ScanLine size={16} /> },
           ],
         },
         {
-          label: "Model Integri",
+          label: "MODEL INTEGRI",
+          hasChevron: true,
           children: [
-            {
-              path: "/Model-about",
-              label: "Dashboard",
-              icon: <Home size={18} />,
-            },
-            {
-              path: "/Model-targets",
-              label: "Agents",
-              icon: <Target size={18} />,
-            },
-            {
-              path: "/Model-scans",
-              label: "Scans",
-              icon: <BarChart size={18} />,
-            },
+            { label: "Dashboard", icon: <BarChart3 size={16} /> },
+            { label: "Agents", icon: <Users size={16} /> },
+            { label: "Scans", icon: <ScanLine size={16} /> },
           ],
         },
       ],
     },
-    { label: "Vigil", path: "/vigil/home", icon: <Eye size={20} /> },
+    {
+      label: "VIGIL",
+      icon: <img src={vigilIcon} className="w-[17.884px] h-[17.884px]" />,
+      hasChevron: false,
+    },
+    {
+      label: "CLARITY",
+      icon: <img src={clarityIcon} className="w-[17.884px] h-[17.884px]" />,
+      hasChevron: true,
+    },
+    {
+      label: "WATCHDOG",
+      icon: <img src={watchDogIcon} className="w-[17.884px] h-[17.884px]" />,
+      hasChevron: false,
+    },
+    {
+      label: "COMPANY",
+      icon: <img src={companyIcon} className="w-[17.884px] h-[17.884px]" />,
+      hasChevron: true,
+    },
+    {
+      label: "FINANCE",
+      icon: <img src={financeIcon} className="w-[17.884px] h-[17.884px]" />,
+      hasChevron: true,
+    },
   ];
 
-  const activeMenu = menuItems.find((m) => m.label === activeSection);
-
   return (
-   <div
+   
+    <div
   style={{
-    background: "linear-gradient(0deg, rgba(0, 0, 0, 0.32) 0%, rgba(0, 0, 0, 0.32) 100%), radial-gradient(63.8% 100% at 50% 0%, rgba(22, 50, 79, 0.80) 0%, rgba(22, 50, 79, 0.00) 100%), #111",
+    background:
+      "linear-gradient(0deg, rgba(0, 0, 0, 0.32) 0%, rgba(0, 0, 0, 0.32) 100%), radial-gradient(63.8% 100% at 50% 0%, rgba(22, 50, 79, 0.80) 0%, rgba(22, 50, 79, 0.00) 100%), #111",
   }}
-  className="flex pt-16 border-t border-gray-700"
+  className="flex pt-12 border-t border-gray-700 h-screen relative overflow-y-auto scrollbar-thin scrollbar-thumb-gray-700 scrollbar-track-transparent"
+  onMouseEnter={() => setCollapsed(false)}
+  onMouseLeave={() => setCollapsed(true)}
 >
-      <div className="w-[68px] flex flex-col  text-white border-r border-gray-700 p-4">
-        <div className="flex flex-col items-center h-screen ">
-          {menuItems.map((item) => {
-            const isActive = activeSection === item.label;
-            const hasSubItems = !!item.subItems;
-
-            return hasSubItems ? (
-              <button
-                key={item.label}
-                type="button"
-                onClick={() => handleSectionClick(item.label, true, item)}
-                className={`flex flex-col items-center py-2 w-full hover:bg-gray-800  transition-colors duration-300 ${
-                  isActive ? "bg-gray-800 rounded-lg " : ""
+  <div
+    className={`${
+      collapsed ? "w-20" : "w-64"
+    } text-white flex flex-col transition-all duration-1000 ease-[cubic-bezier(0.25,0.8,0.25,1)] h-full`}
+  >
+    
+    <div className="flex-1 py-4 px-3"> {/* 🔥 Increased gap from 4px → 16px */}
+      {menuItems.map((item) => (
+        <div key={item.label} className=" border-b border-gray-800"> {/* 🔥 Add border below each section */}
+          <div
+            className={`flex items-center   rounded-md cursor-pointer transition-colors group p-[6px]`}
+            onClick={() => item.hasChevron && toggleDropdown(item.label)}
+          >
+            
+         <div
+                className={`flex-shrink-0 transition-colors duration-300 ${
+                  collapsed
+                    ? "flex h-[44px] w-[42px] items-center justify-center rounded-xl border border-gray-700 text-gray-300"
+                    : "text-gray-400 hover:text-white"
                 }`}
               >
                 {item.icon}
-                <span className="text-[11px] mt-1">{item.label}</span>
-              </button>
-            ) : (
-              <Link
-                key={item.label}
-                to={item.path || "#"}
-                className={`flex flex-col items-center py-2 w-full hover:bg-gray-800 transition-colors duration-300 ${
-                  location.pathname.startsWith(item.path || "")
-                    ? "bg-gray-800"
-                    : ""
-                }`}
-              >
-                {item.icon}
-                <span className="text-[11px] mt-1">{item.label}</span>
-              </Link>
-            );
-          })}
-        </div>
-      </div>
+              </div>
 
-      <div
-        className={`overflow-hidden   text-white border-r border-gray-700 transition-all duration-500 ease-in-out h-full w-[196px] p-4`}
-      >
-        {activeMenu && activeMenu.subItems && (
-          <div className="h-full overflow-auto  ">
-            {activeMenu.subItems.map((section, i) => {
-              const defaultPath = section.children?.[0]?.path;
-              return (
-                <div key={section.label} className="">
-                  {section.children ? (
-                    <>
-                      <button
-                        type="button"
-                        onClick={() => toggleDropdown(section.label)}
-                        className={`flex items-center justify-between w-full text-gray-300 hover:bg-gray-700 rounded-md transition-all   p-[6px]  ${
-                          i === 0 ? "" : "mt-4"
-                        }`}
-                      >
-                        <span className="text-sm font-medium">
-                          {section.label}
-                        </span>
-                        {openDropdowns[section.label] ? (
-                          <ChevronDown size={18} />
+            <div
+              className={`overflow-hidden transition-all duration-500 py-4 ${
+                collapsed ? "opacity-0 w-0" : "opacity-100 w-auto ml-3"
+              }`}
+            >
+              <span className="text-sm font-medium tracking-wide whitespace-nowrap">
+                {item.label}
+              </span>
+            </div>
+
+            {item.hasChevron && !collapsed && (
+              <div className="ml-auto text-gray-400 group-hover:text-white ">
+                {openDropdowns[item.label] ? (
+                  <ChevronDown size={16} />
+                ) : (
+                  <ChevronRight size={16} />
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* Submenu */}
+          {openDropdowns[item.label] && item.subItems && !collapsed && (
+            <div className=" ">
+              {item.subItems.map((subItem) => (
+                <div key={subItem.label}>
+                  <div
+                    className="flex items-center justify-between p-[6px]  rounded-md cursor-pointer transition-colors hover:bg-gray-800 group"
+                    onClick={() => toggleDropdown(subItem.label)}
+                  >
+                    <span className="text-sm font-medium tracking-wide text-gray-300 group-hover:text-white">
+                      {subItem.label}
+                    </span>
+                    {subItem.hasChevron && (
+                      <div className="text-gray-400 group-hover:text-white">
+                        {openDropdowns[subItem.label] ? (
+                          <ChevronDown size={16} />
                         ) : (
-                          <ChevronRight size={18} />
+                          <ChevronRight size={16} />
                         )}
-                      </button>
+                      </div>
+                    )}
+                  </div>
 
-                      {openDropdowns[section.label] && (
-                        <div className=" ">
-                          {section.children.map((subItem) => {
-                            const isActive = location.pathname.startsWith(
-                              subItem.path
-                            );
-                            return (
-                              <Link
-                                key={subItem.path}
-                                to={subItem.path}
-                                className={`flex items-center rounded-lg transition-all duration-300 mt-4 p-[6px] gap-x-1 ${
-                                  isActive
-                                    ? "bg-gray-700 font-medium text-white"
-                                    : "text-gray-300 hover:bg-gray-700 hover:text-white"
-                                }`}
-                              >
-                                <span>{subItem.icon}</span>
-                                {subItem.label}
-                              </Link>
-                            );
-                          })}
+                  {openDropdowns[subItem.label] && subItem.children && (
+                    <div className="">
+                      {subItem.children.map((child) => (
+                        <div
+                          key={child.label}
+                          className="flex items-center space-x-2.5 p-[6px]  my-4  ml-3 rounded-md cursor-pointer transition-colors hover:bg-gray-800 group"
+                        >
+                          <div className="flex-shrink-0 text-gray-400 group-hover:text-white">
+                            {child.icon}
+                          </div>
+                          <span className="text-sm text-gray-300 group-hover:text-white">
+                            {child.label}
+                          </span>
                         </div>
-                      )}
-                    </>
-                  ) : (
-                    <Link
-                      to={defaultPath || "#"}
-                      className={`block  rounded-md transition-all ${
-                        defaultPath && location.pathname.startsWith(defaultPath)
-                          ? "bg-gray-700 text-white"
-                          : "text-gray-300 hover:bg-gray-700 hover:text-white"
-                      }`}
-                    >
-                      {section.label}
-                    </Link>
+                      ))}
+                    </div>
                   )}
                 </div>
-              );
-            })}
-          </div>
-        )}
-      </div>
+              ))}
+            </div>
+          )}
+        </div>
+      ))}
     </div>
+  </div>
+</div>
   );
 };
