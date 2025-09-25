@@ -5,6 +5,7 @@ export default function ButtonT({
   customCss = "",
   icon,
   iconPosition = "after",
+<<<<<<< Updated upstream
   buttonType = "primary", 
   disabled = false,
 }) {
@@ -31,11 +32,30 @@ export default function ButtonT({
       disabled:
         "text-stone-300 cursor-not-allowed bg-transparent border-none",
     },
+=======
+  button_type = "filled",
+  disabled = false,
+}) {
+  // 🔒 Force convert string → boolean
+  const isDisabled = disabled === true || disabled === "true";
+
+  const baseStyles =
+    "flex items-center justify-center gap-2 rounded-lg px-3 py-2 w-[128px] h-[37px] relative overflow-hidden text-sm font-medium font-[Montserrat] leading-tight transition-all duration-200";
+  
+  const variants = {
+    filled: isDisabled
+      ? "bg-stone-300 text-white cursor-not-allowed"
+      : "bg-cyan-950 text-white hover:bg-slate-800 active:scale-95 border-none",
+    outline: isDisabled
+      ? "bg-stone-200 text-gray-400 border border-gray-300 cursor-not-allowed"
+      : "bg-white text-[#173b4e] border border-[#173b4e] hover:bg-[#f5f5f5] active:scale-95",
+>>>>>>> Stashed changes
   };
 
   const currentVariant = variants[buttonType] || variants.primary;
 
   return (
+<<<<<<< Updated upstream
     <Button
       disabled={disabled}
       className={`${baseStyles} ${
@@ -47,6 +67,16 @@ export default function ButtonT({
         className={`flex items-center gap-2 ${
           iconPosition === "after" ? "flex-row" : "flex-row-reverse"
         } justify-center`}
+=======
+    <button
+      disabled={isDisabled}
+      className={`${baseStyles} ${variants[button_type] || variants.filled} ${customCss}`}
+    >
+      <div
+        className={`flex items-center gap-2 ${
+          iconPosition === "after" ? "flex-row" : "flex-row-reverse"
+        }`}
+>>>>>>> Stashed changes
       >
         {icon && <span>{icon}</span>}
         <span>{label}</span>
