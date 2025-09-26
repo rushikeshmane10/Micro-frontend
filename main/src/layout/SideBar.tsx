@@ -6,19 +6,8 @@ import {
   Target,
   Users,
   ScanLine,
-  Eye,
-  FileText,
-  Shield,
-  ScrollText,
-  Zap,
-  Building,
-  DollarSign,
-  BookOpen,
 } from "lucide-react";
-import {
-  TbLayoutSidebarLeftExpand,
-  TbLayoutSidebarRightCollapse,
-} from "react-icons/tb";
+
 import integriIcon from "../../public/Asset/NavbarIcons/IntegriIcon.svg";
 import vigilIcon from "../../public/Asset/NavbarIcons/Vigil.svg";
 import clarityIcon from "../../public/Asset/NavbarIcons/Clarity.svg";
@@ -30,30 +19,26 @@ export const Sidebar = () => {
   const [openDropdowns, setOpenDropdowns] = useState({
     INTEGRI: true,
     "CODE INTEGRI": true,
-    "MODEL INTEGRI": false, 
+    "MODEL INTEGRI": false,
   });
 
   const toggleDropdown = (label) => {
     setOpenDropdowns((prev) => {
       const newState = { ...prev };
-      
-      // Check if this is a child dropdown (has parent)
+
       const isChildDropdown = ["CODE INTEGRI", "MODEL INTEGRI"].includes(label);
-      
+
       if (isChildDropdown) {
-        // Close all other child dropdowns first
-        ["CODE INTEGRI", "MODEL INTEGRI"].forEach(childLabel => {
+        ["CODE INTEGRI", "MODEL INTEGRI"].forEach((childLabel) => {
           if (childLabel !== label) {
             newState[childLabel] = false;
           }
         });
-        // Toggle the clicked child dropdown
         newState[label] = !prev[label];
       } else {
-        // For parent dropdowns, just toggle normally
         newState[label] = !prev[label];
       }
-      
+
       return newState;
     });
   };
@@ -143,12 +128,17 @@ export const Sidebar = () => {
                   {item.icon}
                 </div>
 
+       
                 <div
                   className={`overflow-hidden transition-all duration-500 py-4 ${
                     collapsed ? "opacity-0 w-0" : "opacity-100 w-auto ml-3"
                   }`}
                 >
-                  <span className="text-sm font-medium tracking-wide whitespace-nowrap">
+                  <span
+                    className={`font-medium tracking-wide whitespace-nowrap ${
+                      collapsed ? "text-[10px] text-gray-300" : "text-sm "
+                    }`}
+                  >
                     {item.label}
                   </span>
                 </div>
@@ -164,7 +154,6 @@ export const Sidebar = () => {
                 )}
               </div>
 
-              {/* Parent dropdown content */}
               <div
                 className={`overflow-hidden transition-all duration-500 ease-in-out ${
                   openDropdowns[item.label] && item.subItems && !collapsed
@@ -194,7 +183,6 @@ export const Sidebar = () => {
                           )}
                         </div>
 
-                        {/* Child dropdown content with smooth animation */}
                         <div
                           className={`overflow-hidden transition-all duration-500 ease-in-out ml-3 ${
                             openDropdowns[subItem.label] && subItem.children
@@ -230,5 +218,6 @@ export const Sidebar = () => {
         </div>
       </div>
     </div>
+    
   );
 };
