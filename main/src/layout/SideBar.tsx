@@ -14,6 +14,20 @@ import clarityIcon from "../../public/Asset/NavbarIcons/Clarity.svg";
 import watchDogIcon from "../../public/Asset/NavbarIcons/Watchdog.svg";
 import companyIcon from "../../public/Asset/NavbarIcons/Company.svg";
 import financeIcon from "../../public/Asset/NavbarIcons/Finance.png";
+//..Icons for dashboard
+import dashboardIcon from "../../public/Asset/NavbarIcons/DashboardD.svg";
+import scanIcon from "../../public/Asset/NavbarIcons/ScanD.svg";
+import policyIcon from "../../public/Asset/NavbarIcons/PolicyD.svg";
+//..Icons for Clarity
+import auditIcon from "../../public/Asset/NavbarIcons/AuditC.svg";
+import docIcon from "../../public/Asset/NavbarIcons/VigilC.svg";
+import userIcon from "../../public/Asset/NavbarIcons/UserListC.svg";
+import assessIcon from "../../public/Asset/NavbarIcons/AssessmentC.svg";
+
+//icons for Company Section
+import usermanagementIcon from "../../public/Asset/NavbarIcons/Usermanagement.svg";
+import basicdetails from "../../public/Asset/NavbarIcons/BasicDetails.svg";
+import userPolicy from "../../public/Asset/NavbarIcons/Projects.svg"
 export const Sidebar = () => {
   const [collapsed, setCollapsed] = useState(false);
   const [openDropdowns, setOpenDropdowns] = useState({
@@ -51,20 +65,21 @@ export const Sidebar = () => {
       subItems: [
         {
           label: "CODE INTEGRI",
+          
           hasChevron: true,
           children: [
-            { label: "Dashboard", icon: <BarChart3 size={16} /> },
-            { label: "Targets", icon: <Target size={16} /> },
-            { label: "Scans", icon: <ScanLine size={16} /> },
+            { label: "Dashboard", icon: <img src={dashboardIcon} className="w-4 h-4" /> },
+            { label: "Targets", icon: <img src={dashboardIcon} className="w-4 h-4"/>},
+            { label: "Scans", icon :<img src={scanIcon} className="w-4 h-4"/>},
           ],
         },
         {
           label: "MODEL INTEGRI",
           hasChevron: true,
           children: [
-            { label: "Dashboard", icon: <BarChart3 size={16} /> },
-            { label: "Agents", icon: <Users size={16} /> },
-            { label: "Scans", icon: <ScanLine size={16} /> },
+            { label: "Dashboard", icon: <img src={dashboardIcon} className="w-4 h-4" /> },
+            { label: "Agents", icon: <img src={policyIcon} className="w-4 h-4"/>},
+            { label: "Scans", icon :<img src={scanIcon} className="w-4 h-4"/>},
           ],
         },
       ],
@@ -78,6 +93,36 @@ export const Sidebar = () => {
       label: "CLARITY",
       icon: <img src={clarityIcon} className="w-[17.884px] h-[17.884px]" />,
       hasChevron: true,
+      subItems: [
+        {
+          
+          label: "Internal Audit",
+          icon: <img src={auditIcon} className="w-4 h-4" />,
+        },
+        {
+          label: "Dashboard",
+          icon: <img src={dashboardIcon} className="w-4 h-4" />,
+        },
+        {
+          label: "Policy Generator",
+          icon: <img src={policyIcon} className="w-4 h-4"/>,
+        },
+        {
+          label: "Doc Vault",
+          icon: <img src={docIcon} className="w-4 h-4" />,
+        },
+        { 
+          label: "Assessment",
+          hasChevron: true,
+          //Here we need to pass the list type data
+          icon: <img src={assessIcon} className="w-4 h-4"/>,
+        },
+        {
+          label: "User List",
+          icon: <img src={userIcon} className="w-4 h-4" />,
+         
+        },
+      ],
     },
     {
       label: "WATCHDOG",
@@ -88,6 +133,34 @@ export const Sidebar = () => {
       label: "COMPANY",
       icon: <img src={companyIcon} className="w-[17.884px] h-[17.884px]" />,
       hasChevron: true,
+      subItems: [
+        {
+          
+          label: "Basic Details",
+          icon: <img src={basicdetails} className="w-4 h-4" />,
+        },
+        {
+          label: "User Admin",
+          icon: <img src={usermanagementIcon} className="w-4 h-4" />,
+        },
+        {
+          label: "Portal",
+          icon: <img src={basicdetails} className="w-4 h-4"/>,
+        },
+        {
+          label: "User Policy",
+          icon: <img src={userPolicy} className="w-4 h-4" />,
+        },
+        { 
+          label: "Password Policy",
+          icon: <img src={dashboardIcon} className="w-4 h-4"/>,
+        },
+        {
+          label: "User Activity",
+          icon: <img src={userIcon} className="w-4 h-4" />,
+         
+        },
+      ],
     },
     {
       label: "FINANCE",
@@ -120,8 +193,10 @@ export const Sidebar = () => {
               >
                 <div
                   className={`flex-shrink-0 transition-colors duration-300 ${
+
+                    //Removed Border of the Icons from here
                     collapsed
-                      ? "flex h-[44px] w-[42px] items-center justify-center rounded-xl border border-gray-700 text-gray-300"
+                      ? "flex h-[44px] w-[42px] items-center justify-center rounded-xl  text-gray-300"
                       : "text-gray-400 hover:text-white"
                   }`}
                 >
@@ -165,23 +240,34 @@ export const Sidebar = () => {
                   <div className="space-y-2 pb-2">
                     {item.subItems.map((subItem) => (
                       <div key={subItem.label}>
-                        <div
-                          className="flex items-center justify-between p-[6px] rounded-md cursor-pointer transition-all duration-200 hover:bg-gray-800 group"
-                          onClick={() => toggleDropdown(subItem.label)}
-                        >
-                          <span className="text-sm font-medium tracking-wide text-gray-300 group-hover:text-white transition-colors duration-200">
-                            {subItem.label}
-                          </span>
-                          {subItem.hasChevron && (
-                            <div className="text-gray-400 group-hover:text-white transition-all duration-300">
-                              {openDropdowns[subItem.label] ? (
-                                <ChevronDown size={16} />
-                              ) : (
-                                <ChevronRight size={16} />
-                              )}
-                            </div>
-                          )}
+                       <div
+                    className="flex items-center justify-between p-[6px] rounded-md cursor-pointer transition-all duration-200 hover:bg-gray-800 group"
+                    onClick={() => toggleDropdown(subItem.label)}
+                  >
+
+                    {/* Added the Sub Icon for the Subchild*/}
+                    <div className="flex items-center space-x-2">
+                      {subItem.icon && (
+                        <div className="flex-shrink-0 text-gray-400 group-hover:text-white transition-colors duration-200">
+                          {subItem.icon}
                         </div>
+                      )}
+                      <span className="text-sm font-medium tracking-wide text-gray-300 group-hover:text-white transition-colors duration-200">
+                        {subItem.label}
+                      </span>
+                    </div>
+
+                    {subItem.hasChevron && (
+                      <div className="text-gray-400 group-hover:text-white transition-all duration-300">
+                        {openDropdowns[subItem.label] ? (
+                          <ChevronDown size={16} />
+                        ) : (
+                          <ChevronRight size={16} />
+                        )}
+                      </div>
+                    )}
+                  </div>
+
 
                         <div
                           className={`overflow-hidden transition-all duration-500 ease-in-out ml-3 ${
