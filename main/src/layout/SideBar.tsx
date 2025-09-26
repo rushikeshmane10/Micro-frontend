@@ -196,7 +196,7 @@ export const Sidebar = () => {
 
                     //Removed Border of the Icons from here
                     collapsed
-                      ? "flex h-[44px] w-[42px] items-center justify-center rounded-xl  text-gray-300"
+                      ? "flex h-[44px] w-[42px] items-center justify-center rounded-xl  outline outline-[0.62px] outline-offset-[-0.62px] outline-white/10  text-gray-300"
                       : "text-gray-400 hover:text-white"
                   }`}
                 >
